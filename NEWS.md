@@ -1,3 +1,17 @@
+# gVenn 2.1.0
+
+## New features
+
+- Add a `quantity` argument to `plotVenn()` and `plotUpSet()`.
+  `quantity = "regions"` (the default) keeps the previous behavior;
+  `quantity = "coverage"` sizes areas and bars by the base pairs each overlap
+  group covers, shown in bp, kb or Mb depending on magnitude (#2). Coverage
+  requires a `GenomicOverlapResult` computed with `mode = "disjoin"`, where
+  every segment is covered by exactly one combination of sets. In
+  `mode = "reduce"`, a merged region can contain positions covered by a single
+  set, so its width would overstate shared coverage, and an error is raised.
+  A `SetOverlapResult` has no genomic positions and errors as well.
+
 # gVenn 1.99.0
 
 ## New features

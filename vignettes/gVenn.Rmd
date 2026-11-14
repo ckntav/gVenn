@@ -199,6 +199,28 @@ plotUpSet(genomic_overlaps, comb_col = c( "#D87093",  "#CD3301", "#9370DB", "#00
 
 <br>
 
+### Base-pair coverage
+
+Two overlap groups with the same number of regions can span very different
+numbers of base pairs. Both `plotVenn()` and `plotUpSet()` take
+`quantity = "coverage"` to size areas and bars by base pairs instead of region
+counts. Values are shown in bp, kb or Mb depending on their magnitude.
+
+Coverage requires `mode = "disjoin"`: every disjoint region is covered by
+exactly one combination of sets, so summing their widths per overlap group
+splits the covered base pairs exactly. In `mode = "reduce"`, a merged region
+assigned to, for example, group `111` usually also contains positions covered
+by only one or two sets, so its width would overstate shared coverage, and
+`quantity = "coverage"` raises an error.
+
+```{r, plot_coverage, fig.width=5, fig.height=3, fig.align='center'}
+disjoint_overlaps <- computeOverlaps(a549_chipseq_peaks, mode = "disjoin")
+plotVenn(disjoint_overlaps, quantity = "coverage", verbose = FALSE)
+plotUpSet(disjoint_overlaps, quantity = "coverage")
+```
+
+<br>
+
 ### Export visualization
 
 You can export any visualization using `saveViz()`:

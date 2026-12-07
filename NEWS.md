@@ -12,6 +12,12 @@
   set, so its width would overstate shared coverage, and an error is raised.
   A `SetOverlapResult` has no genomic positions and errors as well.
 
+## Documentation
+
+- The README and package `URL` field now link to the gVenn web application,
+  https://www.gvenn.com/, an interactive web server for computing and
+  visualizing overlaps without installing R.
+
 # gVenn 1.99.0
 
 ## New features

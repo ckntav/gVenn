@@ -16,6 +16,7 @@ knitr::opts_chunk$set(
 ![Maintainer](https://img.shields.io/badge/maintainer-ckntav-blue)
 ![Last commit](https://img.shields.io/github/last-commit/ckntav/gVenn)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17918547.svg)](https://doi.org/10.5281/zenodo.17918547)
+[![Web app](https://img.shields.io/badge/web%20app-gvenn.com-brightgreen)](https://www.gvenn.com/)
 
 **Proportional Venn diagrams for genomic regions and gene set overlaps**
 
@@ -37,6 +38,12 @@ publication-ready figures.
 
 > The gVenn hex logo was generated using the [hexSticker](https://github.com/GuangchuangYu/hexSticker) R package ([code](https://github.com/ckntav/gVenn_manuscript/blob/main/scripts/generate_hex_sticker_logo/02_generate_hex_sticker.R))
 
+
+## Web application
+
+No R installation needed: gVenn is also available as an interactive web server at
+**[www.gvenn.com](https://www.gvenn.com/)**. Upload your genomic regions or gene lists,
+compute overlaps, and download publication-ready Venn diagrams and UpSet plots.
 
 ## Installation
 

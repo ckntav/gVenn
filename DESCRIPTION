@@ -12,6 +12,8 @@ Description: Tools to compute and visualize overlaps between gene sets or
     supports GRanges and GRangesList inputs, and integrates with analysis
     workflows for ChIP-seq, ATAC-seq, and other genomic interval data.
     It generates clean, interpretable, and publication-ready figures.
+    The method is described in Tav and Droit (2026)
+    <doi:10.1093/nargab/lqag152>.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

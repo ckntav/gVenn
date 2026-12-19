@@ -17,6 +17,10 @@
 - The README and package `URL` field now link to the gVenn web application,
   https://www.gvenn.com/, an interactive web server for computing and
   visualizing overlaps without installing R.
+- gVenn is now published in NAR Genomics and Bioinformatics
+  (https://doi.org/10.1093/nargab/lqag152). `citation("gVenn")` returns the
+  article, which is also referenced in the README, vignette and package
+  description.
 
 # gVenn 1.99.0
 

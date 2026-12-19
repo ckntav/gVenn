@@ -448,6 +448,17 @@ sessionInfo()
 
 # References
 
+### Citing gVenn
+
+If you use **gVenn** in your research, please cite:
+
+- Tav, C., & Droit, A. (2026).
+*gVenn: an R package for proportional Venn diagrams of genomic regions and gene set overlaps.*
+**NAR Genomics and Bioinformatics**, 8(4), lqag152.
+<a href="https://doi.org/10.1093/nargab/lqag152" target="_blank">
+doi:10.1093/nargab/lqag152
+</a>
+
 ### Example A549 ChIP-seq dataset
 
 - Tav, C., Fournier, É., Fournier, M., Khadangi, F., Baguette, A., Côté, M.C., Silveira, M.A.D., Bérubé-Simard, F.-A., Bourque, G., Droit, A., & Bilodeau, S. (2023).

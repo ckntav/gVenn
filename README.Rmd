@@ -153,6 +153,27 @@ regions_in_all_sets <- groups[["group_111"]]
 regions_in_all_sets
 ```
 
+## Citation
+
+If you use gVenn in your research, please cite:
+
+> Tav C, Droit A. gVenn: an R package for proportional Venn diagrams of
+> genomic regions and gene set overlaps. *NAR Genomics and Bioinformatics*,
+> 2026, 8(4), lqag152. <https://doi.org/10.1093/nargab/lqag152>
+
+```bibtex
+@article{gVenn,
+  title = {{gVenn}: an {R} package for proportional {Venn} diagrams of genomic regions and gene set overlaps},
+  author = {Tav, Christophe and Droit, Arnaud},
+  journal = {NAR Genomics and Bioinformatics},
+  year = {2026},
+  volume = {8},
+  number = {4},
+  pages = {lqag152},
+  doi = {10.1093/nargab/lqag152}
+}
+```
+
 ## Contributing
 
 Pull requests are welcome. If you find a bug, have a suggestion, or want to

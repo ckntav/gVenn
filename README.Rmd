@@ -15,7 +15,9 @@ knitr::opts_chunk$set(
 
 ![Maintainer](https://img.shields.io/badge/maintainer-ckntav-blue)
 ![Last commit](https://img.shields.io/github/last-commit/ckntav/gVenn)
+[![Paper](https://img.shields.io/badge/paper-10.1093%2Fnargab%2Flqag152-blue)](https://doi.org/10.1093/nargab/lqag152)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17918547.svg)](https://doi.org/10.5281/zenodo.17918547)
+[![Web app](https://img.shields.io/badge/web%20app-gvenn.com-brightgreen)](https://www.gvenn.com/)
 
 **Proportional Venn diagrams for genomic regions and gene set overlaps**
 
@@ -37,6 +39,12 @@ publication-ready figures.
 
 > The gVenn hex logo was generated using the [hexSticker](https://github.com/GuangchuangYu/hexSticker) R package ([code](https://github.com/ckntav/gVenn_manuscript/blob/main/scripts/generate_hex_sticker_logo/02_generate_hex_sticker.R))
 
+
+## Web application
+
+No R installation needed: gVenn is also available as an interactive web server at
+**[www.gvenn.com](https://www.gvenn.com/)**. Upload your genomic regions or gene lists,
+compute overlaps, and download publication-ready Venn diagrams and UpSet plots.
 
 ## Installation
 
@@ -70,7 +78,7 @@ This quick example demonstrates how to compute overlaps between ChIP-seq
 peaks and visualize them with both a Venn diagram and an UpSet plot.
 
 ### 1. Load example ChIP-seq data and compute overlaps
-```{r, example_ov}
+```{r, example_ov, message = FALSE}
 library(gVenn)
 
 # Example dataset of ChIP-seq peaks (A549 cell line, 3 sets of genomic regions)
@@ -119,7 +127,10 @@ labeled with a binary code that indicates which sets the element belongs to.
  - A 1 means the element is present in that set, while 0 means absent.
  - The group names in the output are prefixed with "group_" for clarity.
 
+```{=html}
 <div align="center">
+```
+
 | Group name   | Meaning                       |
 |--------------|-------------------------------|
 | `group_100`  | Elements only in **A**        |
@@ -129,7 +140,10 @@ labeled with a binary code that indicates which sets the element belongs to.
 | `group_101`  | Elements in **A ∩ C** (not B) |
 | `group_011`  | Elements in **B ∩ C** (not A) |
 | `group_111`  | Elements in **A ∩ B ∩ C**     |
+
+```{=html}
 </div>
+```
 
 #### Retrieve one particular overlap group
 Each overlap group can be accessed directly by name for downstream analyses,
@@ -144,6 +158,27 @@ regions_in_all_sets <- groups[["group_111"]]
 
 # Display the elements
 regions_in_all_sets
+```
+
+## Citation
+
+If you use gVenn in your research, please cite:
+
+> Tav C, Droit A. gVenn: an R package for proportional Venn diagrams of
+> genomic regions and gene set overlaps. *NAR Genomics and Bioinformatics*,
+> 2026, 8(4), lqag152. <https://doi.org/10.1093/nargab/lqag152>
+
+```bibtex
+@article{gVenn,
+  title = {{gVenn}: an {R} package for proportional {Venn} diagrams of genomic regions and gene set overlaps},
+  author = {Tav, Christophe and Droit, Arnaud},
+  journal = {NAR Genomics and Bioinformatics},
+  year = {2026},
+  volume = {8},
+  number = {4},
+  pages = {lqag152},
+  doi = {10.1093/nargab/lqag152}
+}
 ```
 
 ## Contributing

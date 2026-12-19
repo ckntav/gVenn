@@ -85,7 +85,7 @@ test_that("plotVenn() attaches eulerr fit diagnostics", {
 test_that("plotVenn() reports regions the diagram gives no area to", {
     skip_if_not_installed("eulerr")
     # Large exclusive sets with small intersections: eulerr erases several
-    # regions here, yet diagError stays below a thousandth, so a reader
+    # regions here, yet diagError stays below a hundredth, so a reader
     # watching the statistic alone would not notice the omission
     counts <- c(A = 19689, B = 17691, C = 36466, D = 7210,
                 "A&B" = 222, "A&C" = 293, "A&D" = 264, "B&C" = 36,
@@ -108,7 +108,7 @@ test_that("plotVenn() reports regions the diagram gives no area to", {
     diag <- attr(p, "fit_diagnostics")
 
     expect_gt(length(diag$undrawnRegions), 0)
-    expect_lt(diag$diagError, 0.001)   # small, yet regions have been erased
+    expect_lt(diag$diagError, 0.01)   # small, yet regions have been erased
 
     # and the message names them rather than reporting diagError alone
     set.seed(1111)

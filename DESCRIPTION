@@ -1,6 +1,6 @@
 Package: gVenn
 Title: Proportional Venn and UpSet Diagrams for Gene Sets and Genomic Regions
-Version: 1.99.0
+Version: 2.1.0
 Authors@R:
     person("Christophe", "Tav",
     email = "christophe.tav@gmail.com",
@@ -12,10 +12,13 @@ Description: Tools to compute and visualize overlaps between gene sets or
     supports GRanges and GRangesList inputs, and integrates with analysis
     workflows for ChIP-seq, ATAC-seq, and other genomic interval data.
     It generates clean, interpretable, and publication-ready figures.
+    The method is described in Tav and Droit (2026)
+    <doi:10.1093/nargab/lqag152>.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-URL: https://github.com/ckntav/gVenn, https://ckntav.github.io/gVenn/
+URL: https://github.com/ckntav/gVenn, https://ckntav.github.io/gVenn/,
+    https://www.gvenn.com/
 BugReports: https://github.com/ckntav/gVenn/issues
 Suggests: 
     cli,

@@ -13,6 +13,7 @@ plotVenn(
   legend = "right",
   main = NULL,
   verbose = TRUE,
+  quantity = c("regions", "coverage"),
   ...
 )
 }
@@ -74,6 +75,15 @@ whether it exceeds the 1e-6 threshold, and names any populated region
 the diagram gives no area to. The diagnostics are attached to the
 returned object regardless (see \code{Value}).}
 
+\item{quantity}{What the areas represent. \code{"regions"} (default) uses the
+number of regions (or elements) in each overlap group. \code{"coverage"} uses
+the number of base pairs each overlap group covers, displayed in bp, kb
+or Mb depending on the largest value. Coverage requires a
+\code{GenomicOverlapResult} computed with \code{mode = "disjoin"}, where every
+segment belongs to exactly one combination of sets; in \code{mode = "reduce"},
+a merged region can contain positions covered by a single set, so its
+width would overstate shared coverage, and an error is raised.}
+
 \item{...}{Additional arguments passed to \code{\link[eulerr]{plot.euler}}.}
 }
 \value{
@@ -132,6 +142,11 @@ plotVenn(res_sets,
 plotVenn(res_sets,
          fills = "transparent",
          edges = list(col = c("red", "blue", "green"), lwd = 3))
+
+# Base-pair coverage instead of region counts (requires mode = "disjoin")
+data(a549_chipseq_peaks)
+res_disjoin <- computeOverlaps(a549_chipseq_peaks, mode = "disjoin")
+plotVenn(res_disjoin, quantity = "coverage")
 
 # Custom legend
 plotVenn(res_sets,

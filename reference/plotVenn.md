@@ -20,6 +20,7 @@ plotVenn(
   legend = "right",
   main = NULL,
   verbose = TRUE,
+  quantity = c("regions", "coverage"),
   ...
 )
 ```
@@ -104,6 +105,18 @@ plotVenn(
   gives no area to. The diagnostics are attached to the returned object
   regardless (see `Value`).
 
+- quantity:
+
+  What the areas represent. `"regions"` (default) uses the number of
+  regions (or elements) in each overlap group. `"coverage"` uses the
+  number of base pairs each overlap group covers, displayed in bp, kb or
+  Mb depending on the largest value. Coverage requires a
+  `GenomicOverlapResult` computed with `mode = "disjoin"`, where every
+  segment belongs to exactly one combination of sets; in
+  `mode = "reduce"`, a merged region can contain positions covered by a
+  single set, so its width would overstate shared coverage, and an error
+  is raised.
+
 - ...:
 
   Additional arguments passed to
@@ -138,7 +151,7 @@ res_sets <- computeOverlaps(gene_list)
 
 # Basic plot
 plotVenn(res_sets)
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 
@@ -146,21 +159,21 @@ plotVenn(res_sets)
 plotVenn(res_sets,
          fills = list(fill = c("#FF6B6B", "#4ECDC4", "#45B7D1"),
                       alpha = 0.6))
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 
 # Customize edges
 plotVenn(res_sets,
          edges = list(col = "darkgray", lwd = 2, lty = 2))
-#> ✔ Venn diagError = 2.510e-14  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 
 # Customize labels
 plotVenn(res_sets,
          labels = list(col = "white", font = 2, fontsize = 14))
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 
@@ -168,7 +181,7 @@ plotVenn(res_sets,
 plotVenn(res_sets,
          quantities = list(type = c("counts", "percent"),
                           col = "black", fontsize = 10))
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 
@@ -176,7 +189,7 @@ plotVenn(res_sets,
 plotVenn(res_sets,
          main = list(label = "Gene Set Overlaps",
                      col = "navy", fontsize = 16, font = 2))
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 
@@ -184,7 +197,15 @@ plotVenn(res_sets,
 plotVenn(res_sets,
          fills = "transparent",
          edges = list(col = c("red", "blue", "green"), lwd = 3))
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
+#>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
+
+
+# Base-pair coverage instead of region counts (requires mode = "disjoin")
+data(a549_chipseq_peaks)
+res_disjoin <- computeOverlaps(a549_chipseq_peaks, mode = "disjoin")
+plotVenn(res_disjoin, quantity = "coverage")
+#> ✔ Venn diagError = 4.996e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 
@@ -193,36 +214,36 @@ plotVenn(res_sets,
          legend = list(side = "bottom",
                       labels = c("Treatment A", "Treatment B", "Control"),
                       fontsize = 12))
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 
 # Inspect eulerr's fit diagnostics (stress, diagError, regionError)
 venn <- plotVenn(res_sets)
-#> ✔ Venn diagError = 2.821e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 attr(venn, "fit_diagnostics")
 #> $stress
-#> [1] 5.208696e-25
+#> [1] 1.29078e-31
 #> 
 #> $diagError
-#> [1] 2.820591e-13
+#> [1] 1.040834e-16
 #> 
 #> $regionError
 #>                               random_genes_A 
-#>                                 1.323386e-13 
+#>                                 0.000000e+00 
 #>                               random_genes_B 
-#>                                 1.004752e-13 
+#>                                 8.326673e-17 
 #>                               random_genes_C 
-#>                                 1.043610e-13 
+#>                                 2.775558e-17 
 #>                random_genes_A&random_genes_B 
-#>                                 3.377854e-14 
+#>                                 6.938894e-17 
 #>                random_genes_A&random_genes_C 
-#>                                 2.820591e-13 
+#>                                 1.040834e-16 
 #>                random_genes_B&random_genes_C 
-#>                                 9.008072e-14 
+#>                                 6.938894e-17 
 #> random_genes_A&random_genes_B&random_genes_C 
-#>                                 6.875056e-14 
+#>                                 0.000000e+00 
 #> 
 #> $undrawnRegions
 #> character(0)

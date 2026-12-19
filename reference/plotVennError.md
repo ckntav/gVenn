@@ -59,7 +59,7 @@ res_sets <- computeOverlaps(gene_list)
 
 # Where does the diagram misrepresent the counts?
 venn <- plotVenn(res_sets)
-#> ✔ Venn diagError = 1.728e-14  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 plotVennError(venn)
 ```

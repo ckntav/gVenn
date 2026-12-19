@@ -149,7 +149,7 @@ head(ov_sets$overlap_matrix)
 #> ACTG1P10           TRUE          FALSE          FALSE
 #> ALAS1              TRUE          FALSE          FALSE
 plotVenn(ov_sets)
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 
@@ -165,7 +165,7 @@ head(ov_gr$overlap_matrix)
 #> [5,]         FALSE          TRUE       FALSE
 #> [6,]         FALSE          TRUE       FALSE
 plotVenn(ov_gr)
-#> ✔ Venn diagError = 2.229e-12  (<= 1e-06)
+#> ✔ Venn diagError = 2.272e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 
 

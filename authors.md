@@ -8,16 +8,19 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/ckntav/gVenn/blob/v.1.99.0/DESCRIPTION)
+[`inst/CITATION`](https://github.com/ckntav/gVenn/blob/master/inst/CITATION)
 
-Tav C (2026). *gVenn: Proportional Venn and UpSet Diagrams for Gene Sets
-and Genomic Regions*. R package version 1.99.0,
-<https://github.com/ckntav/gVenn>.
+Tav C, Droit A (2026). gVenn: an R package for proportional Venn
+diagrams of genomic regions and gene set overlaps. NAR Genomics and
+Bioinformatics, 8(4), lqag152. https://doi.org/10.1093/nargab/lqag152
 
-    @Manual{,
-      title = {gVenn: Proportional Venn and UpSet Diagrams for Gene Sets and Genomic Regions},
-      author = {Christophe Tav},
+    @Article{gVenn,
+      title = {{gVenn}: an {R} package for proportional {Venn} diagrams of genomic regions and gene set overlaps},
+      author = {Christophe Tav and Arnaud Droit},
+      journal = {NAR Genomics and Bioinformatics},
       year = {2026},
-      note = {R package version 1.99.0},
-      url = {https://github.com/ckntav/gVenn},
+      volume = {8},
+      number = {4},
+      pages = {lqag152},
+      doi = {10.1093/nargab/lqag152},
     }

@@ -155,7 +155,7 @@ draws proportional Venn diagrams from the overlap object.
 ``` r
 
 plotVenn(genomic_overlaps)
-#> ✔ Venn diagError = 2.229e-12  (<= 1e-06)
+#> ✔ Venn diagError = 2.264e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 ```
 
@@ -176,7 +176,7 @@ are attached to the plot:
 
 venn <- plotVenn(genomic_overlaps, verbose = FALSE)
 attr(venn, "fit_diagnostics")$diagError
-#> [1] 7.332667e-13
+#> [1] 2.263814e-16
 ```
 
 When `diagError` exceeds 1e-6,
@@ -221,6 +221,40 @@ plotUpSet(genomic_overlaps, comb_col = c( "#D87093",  "#CD3301", "#9370DB", "#00
 ```
 
 ![](gVenn_files/figure-html/plot_upset_custom-1.png)
+
+  
+
+#### Base-pair coverage
+
+Two overlap groups with the same number of regions can span very
+different numbers of base pairs. Both
+[`plotVenn()`](https://ckntav.github.io/gVenn/reference/plotVenn.md) and
+[`plotUpSet()`](https://ckntav.github.io/gVenn/reference/plotUpSet.md)
+take `quantity = "coverage"` to size areas and bars by base pairs
+instead of region counts. Values are shown in bp, kb or Mb depending on
+their magnitude.
+
+Coverage requires `mode = "disjoin"`: every disjoint region is covered
+by exactly one combination of sets, so summing their widths per overlap
+group splits the covered base pairs exactly. In `mode = "reduce"`, a
+merged region assigned to, for example, group `111` usually also
+contains positions covered by only one or two sets, so its width would
+overstate shared coverage, and `quantity = "coverage"` raises an error.
+
+``` r
+
+disjoint_overlaps <- computeOverlaps(a549_chipseq_peaks, mode = "disjoin")
+plotVenn(disjoint_overlaps, quantity = "coverage", verbose = FALSE)
+```
+
+![](gVenn_files/figure-html/plot_coverage-1.png)
+
+``` r
+
+plotUpSet(disjoint_overlaps, quantity = "coverage")
+```
+
+![](gVenn_files/figure-html/plot_coverage-2.png)
 
   
 
@@ -431,7 +465,7 @@ res_sets <- computeOverlaps(gene_list)
 
 # basic default venn plot (uses package defaults)
 plotVenn(res_sets)
-#> ✔ Venn diagError = 7.471e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 ```
 
@@ -445,7 +479,7 @@ plotVenn(res_sets,
          fills = list(fill = c("#FF6B6B", "#4ECDC4", "#45B7D1"), alpha = 0.5),
          legend = "right",
          main = list(label = "Custom fills (transparent)", fontsize = 14))
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 ```
 
@@ -459,7 +493,7 @@ plotVenn(res_sets,
          fills = "transparent",
          edges = list(col = c("red", "blue", "darkgreen"), lwd = 2),
          main = list(label = "Colored borders only"))
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 ```
 
@@ -474,7 +508,7 @@ plotVenn(res_sets,
          quantities = list(type = c("counts","percent"),
                            col = "black", fontsize = 10),
          main = list(label = "Counts + Percentages", fontsize = 14))
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 ```
 
@@ -489,7 +523,7 @@ plotVenn(res_sets,
                        labels = c("Treatment A","Treatment B","Control"),
                        fontsize = 10),
          main = list(label = "Custom legend"))
-#> ✔ Venn diagError = 2.510e-14  (<= 1e-06)
+#> ✔ Venn diagError = 1.041e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 ```
 
@@ -506,7 +540,7 @@ plotVenn(res_sets,
          quantities = list(type = "counts", col = "black", fontsize = 10),
          main = list(label = "multiple custom options Venn", fontsize = 16, font = 2),
          legend = FALSE)
-#> ✔ Venn diagError = 8.693e-13  (<= 1e-06)
+#> ✔ Venn diagError = 1.388e-16  (<= 1e-06)
 #>   Access fit diagnostics with attr(<plotVenn output>, "fit_diagnostics")
 ```
 
@@ -519,13 +553,13 @@ This vignette was built with the following R session:
 ``` r
 
 sessionInfo()
-#> R version 4.6.1 (2026-06-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -541,33 +575,42 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#> [1] gVenn_1.99.0         GenomicRanges_1.64.0 Seqinfo_1.2.0       
-#> [4] IRanges_2.46.0       S4Vectors_0.50.3     BiocGenerics_0.58.1 
+#> [1] gVenn_2.1.1          GenomicRanges_1.66.0 Seqinfo_1.4.0       
+#> [4] IRanges_2.48.0       S4Vectors_0.52.1     BiocGenerics_0.60.1 
 #> [7] generics_0.1.4      
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] eulerr_8.3.1          sass_0.4.10           shape_1.4.6.1        
+#>  [1] eulerr_8.4.3          sass_0.5.0            shape_1.4.6.1        
 #>  [4] stringi_1.8.9         magrittr_2.0.5        digest_0.6.39        
-#>  [7] evaluate_1.0.5        grid_4.6.1            timechange_0.4.0     
+#>  [7] evaluate_1.0.5        grid_4.6.2            timechange_0.4.0     
 #> [10] RColorBrewer_1.1-3    iterators_1.0.14      circlize_0.4.18      
 #> [13] fastmap_1.2.0         foreach_1.5.2         doParallel_1.0.17    
-#> [16] jsonlite_2.0.0        GenomeInfoDb_1.48.0   GlobalOptions_0.1.4  
-#> [19] httr_1.4.9            ComplexHeatmap_2.28.0 UCSC.utils_1.8.0     
-#> [22] codetools_0.2-20      textshaping_1.0.5     jquerylib_0.1.4      
+#> [16] jsonlite_2.0.0        GenomeInfoDb_1.50.0   GlobalOptions_0.1.4  
+#> [19] httr_1.4.9            ComplexHeatmap_2.30.0 UCSC.utils_1.10.1    
+#> [22] codetools_0.2-20      textshaping_1.1.0     jquerylib_0.1.4      
 #> [25] cli_3.6.6             rlang_1.3.0           crayon_1.5.3         
-#> [28] cachem_1.1.0          yaml_2.3.12           otel_0.2.0           
-#> [31] tools_4.6.1           parallel_4.6.1        colorspace_2.1-3     
-#> [34] GetoptLong_1.1.1      vctrs_0.7.3           R6_2.6.1             
-#> [37] png_0.1-9             matrixStats_1.5.0     lifecycle_1.0.5      
-#> [40] lubridate_1.9.5       stringr_1.6.0         fs_2.1.0             
-#> [43] clue_0.3-68           cluster_2.1.8.2       ragg_1.5.2           
-#> [46] desc_1.4.3            pkgdown_2.2.1         bslib_0.12.0         
-#> [49] glue_1.8.1            systemfonts_1.3.2     xfun_0.61            
-#> [52] knitr_1.52            rjson_0.2.23          htmltools_0.5.9      
-#> [55] rmarkdown_2.32        compiler_4.6.1
+#> [28] XVector_0.54.0        cachem_1.1.0          yaml_2.3.12          
+#> [31] otel_0.3.0            tools_4.6.2           parallel_4.6.2       
+#> [34] colorspace_2.1-4      GetoptLong_1.1.1      vctrs_0.7.4          
+#> [37] R6_2.6.1              png_0.1-9             matrixStats_1.6.0    
+#> [40] lifecycle_1.0.5       lubridate_1.9.5       stringr_1.6.0        
+#> [43] fs_2.1.0              clue_0.3-68           cluster_2.1.8.3      
+#> [46] ragg_1.6.0            desc_1.4.3            pkgdown_2.2.1        
+#> [49] bslib_0.12.0          glue_1.8.1            systemfonts_1.3.6    
+#> [52] xfun_0.64             knitr_1.52            rjson_0.2.23         
+#> [55] htmltools_0.5.9       rmarkdown_2.32        compiler_4.6.2
 ```
 
 ## References
+
+#### Citing gVenn
+
+If you use **gVenn** in your research, please cite:
+
+- Tav, C., & Droit, A. (2026). *gVenn: an R package for proportional
+  Venn diagrams of genomic regions and gene set overlaps.* **NAR
+  Genomics and Bioinformatics**, 8(4), lqag152.
+  [doi:10.1093/nargab/lqag152](https://doi.org/10.1093/nargab/lqag152)
 
 #### Example A549 ChIP-seq dataset
 

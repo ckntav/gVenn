@@ -138,7 +138,7 @@ to.
 - A 1 means the element is present in that set, while 0 means absent.
 - The group names in the output are prefixed with “group\_” for clarity.
 
-<div data-align="center">
+<div align="center">
 
 | Group name  | Meaning                       |
 |-------------|-------------------------------|

@@ -127,7 +127,10 @@ labeled with a binary code that indicates which sets the element belongs to.
  - A 1 means the element is present in that set, while 0 means absent.
  - The group names in the output are prefixed with "group_" for clarity.
 
+```{=html}
 <div align="center">
+```
+
 | Group name   | Meaning                       |
 |--------------|-------------------------------|
 | `group_100`  | Elements only in **A**        |
@@ -137,7 +140,10 @@ labeled with a binary code that indicates which sets the element belongs to.
 | `group_101`  | Elements in **A ∩ C** (not B) |
 | `group_011`  | Elements in **B ∩ C** (not A) |
 | `group_111`  | Elements in **A ∩ B ∩ C**     |
+
+```{=html}
 </div>
+```
 
 #### Retrieve one particular overlap group
 Each overlap group can be accessed directly by name for downstream analyses,

@@ -1,0 +1,20 @@
+citHeader("To cite gVenn in publications, please use:")
+
+bibentry(
+    bibtype = "Article",
+    key = "gVenn",
+    title = paste(
+        "gVenn: an R package for proportional Venn diagrams of genomic",
+        "regions and gene set overlaps"
+    ),
+    author = c(
+        person("Christophe", "Tav"),
+        person("Arnaud", "Droit")
+    ),
+    journal = "NAR Genomics and Bioinformatics",
+    year = "2026",
+    volume = "8",
+    number = "4",
+    pages = "lqag152",
+    doi = "10.1093/nargab/lqag152"
+)

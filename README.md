@@ -3,6 +3,7 @@
 
 ![Maintainer](https://img.shields.io/badge/maintainer-ckntav-blue)
 ![Last commit](https://img.shields.io/github/last-commit/ckntav/gVenn)
+[![Paper](https://img.shields.io/badge/paper-10.1093%2Fnargab%2Flqag152-blue)](https://doi.org/10.1093/nargab/lqag152)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17918547.svg)](https://doi.org/10.5281/zenodo.17918547)
 [![Web app](https://img.shields.io/badge/web%20app-gvenn.com-brightgreen)](https://www.gvenn.com/)
 

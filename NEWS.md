@@ -11,6 +11,9 @@
   `mode = "reduce"`, a merged region can contain positions covered by a single
   set, so its width would overstate shared coverage, and an error is raised.
   A `SetOverlapResult` has no genomic positions and errors as well.
+- `library(gVenn)` now displays a startup message with the package version,
+  useful links and the article to cite. It can be silenced with
+  `suppressPackageStartupMessages(library(gVenn))`.
 
 ## Documentation
 

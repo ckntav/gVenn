@@ -5,7 +5,8 @@
 ![Last commit](https://img.shields.io/github/last-commit/ckntav/gVenn)
 [![Paper](https://img.shields.io/badge/paper-10.1093%2Fnargab%2Flqag152-blue)](https://doi.org/10.1093/nargab/lqag152)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17918547.svg)](https://doi.org/10.5281/zenodo.17918547)
-[![Web app](https://img.shields.io/badge/web%20app-gvenn.com-brightgreen)](https://www.gvenn.com/)
+[![Web
+app](https://img.shields.io/badge/web%20app-gvenn.com-brightgreen)](https://www.gvenn.com/)
 
 **Proportional Venn diagrams for genomic regions and gene set overlaps**
 
@@ -33,9 +34,10 @@ and produces clean, publication-ready figures.
 
 ## Web application
 
-No R installation needed: gVenn is also available as an interactive web server at
-**[www.gvenn.com](https://www.gvenn.com/)**. Upload your genomic regions or gene lists,
-compute overlaps, and download publication-ready Venn diagrams and UpSet plots.
+No R installation needed: gVenn is also available as an interactive web
+server at **[www.gvenn.com](https://www.gvenn.com/)**. Upload your
+genomic regions or gene lists, compute overlaps, and download
+publication-ready Venn diagrams and UpSet plots.
 
 ## Installation
 
@@ -80,7 +82,6 @@ data(a549_chipseq_peaks)
 
 # Compute overlaps (mode = "reduce" by default; see ?computeOverlaps for mode = "disjoin")
 ov <- computeOverlaps(a549_chipseq_peaks)
-#> Loading required namespace: GenomicRanges
 ```
 
 Genomic regions are first made non-overlapping, either merged into
@@ -189,10 +190,11 @@ regions_in_all_sets
 If you use gVenn in your research, please cite:
 
 > Tav C, Droit A. gVenn: an R package for proportional Venn diagrams of
-> genomic regions and gene set overlaps. *NAR Genomics and Bioinformatics*,
-> 2026, 8(4), lqag152. <https://doi.org/10.1093/nargab/lqag152>
+> genomic regions and gene set overlaps. *NAR Genomics and
+> Bioinformatics*, 2026, 8(4), lqag152.
+> <https://doi.org/10.1093/nargab/lqag152>
 
-```bibtex
+``` bibtex
 @article{gVenn,
   title = {{gVenn}: an {R} package for proportional {Venn} diagrams of genomic regions and gene set overlaps},
   author = {Tav, Christophe and Droit, Arnaud},

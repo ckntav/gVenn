@@ -78,7 +78,7 @@ This quick example demonstrates how to compute overlaps between ChIP-seq
 peaks and visualize them with both a Venn diagram and an UpSet plot.
 
 ### 1. Load example ChIP-seq data and compute overlaps
-```{r, example_ov}
+```{r, example_ov, message = FALSE}
 library(gVenn)
 
 # Example dataset of ChIP-seq peaks (A549 cell line, 3 sets of genomic regions)

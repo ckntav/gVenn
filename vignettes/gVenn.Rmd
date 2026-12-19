@@ -80,7 +80,7 @@ overlaps to generating clean, publication-ready figures. The examples show how
 to work with genomic interval data.
 
 We start by loading the package:
-```{r setup}
+```{r setup, message = FALSE}
 library(gVenn)
 ```
 

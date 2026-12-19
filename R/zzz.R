@@ -28,3 +28,32 @@ get_today <- function() {
     # Assign to the package environment (for user access)
     assign("today", get_today(), envir = parent.env(environment()))
 }
+
+# Build the message shown when the package is attached
+startup_message <- function(pkgname = "gVenn") {
+    # Box-drawing line, or plain dashes where UTF-8 is not available
+    line <- if (isTRUE(l10n_info()[["UTF-8"]])) "\u2500" else "-"
+    title <- paste0(
+        strrep(line, 2), " ", pkgname, " ", getNamespaceVersion(pkgname), " "
+    )
+    header <- paste0(title, strrep(line, max(0, 72 - nchar(title))))
+    paste(
+        header,
+        "Tutorials: https://ckntav.github.io/gVenn_manuscript/",
+        "Web application: https://www.gvenn.com/",
+        "",
+        "If you use it in published research, please cite:",
+        "Tav C, Droit A. gVenn: an R package for proportional Venn diagrams of",
+        "  genomic regions and gene set overlaps. NAR Genomics and",
+        "  Bioinformatics 2026. https://doi.org/10.1093/nargab/lqag152",
+        "",
+        "This message can be suppressed by:",
+        "  suppressPackageStartupMessages(library(gVenn))",
+        strrep(line, 72),
+        sep = "\n"
+    )
+}
+
+.onAttach <- function(libname, pkgname) {
+    packageStartupMessage(startup_message(pkgname))
+}
